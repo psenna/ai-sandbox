@@ -202,7 +202,7 @@ agent-image-smoke:
 	@echo "OK: python3 present and >= 3.10"
 	@echo "--- default plugin bundle is baked into CLAUDE_CONFIG_DIR ---"
 	@actual=$$(docker run --rm -u node --entrypoint sh $(AGENT_IMAGE) -c 'claude plugin list --json' | \
-		grep -o '"id": *"[^"]*"' | sed 's/"id": *"//;s/"$$//' | sort); \
+		grep -o '"id": *"[^"]*"' | sed 's/"id": *"//;s/"$$//' | grep -v '@builtin$$' | sort); \
 	expected=$$(printf 'claude-md-management@claude-plugins-official\ncode-simplifier@claude-plugins-official\nfeature-dev@claude-plugins-official\nfrontend-design@claude-plugins-official\ngopls-lsp@claude-plugins-official\nmodern-web-guidance@claude-plugins-official\npyright-lsp@claude-plugins-official\nsecurity-guidance@claude-plugins-official\nsuperpowers@superpowers-marketplace\ntypescript-lsp@claude-plugins-official' | sort); \
 	if [ "$$actual" != "$$expected" ]; then \
 		echo "FAIL: default plugin bundle mismatch"; \
