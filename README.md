@@ -82,7 +82,7 @@ Shared, singleton services (one set, reused by every agent):
 | Service | Image | Purpose |
 |---|---|---|
 | `ollama` | `ollama/ollama:latest` | LLM server, Anthropic-compatible `/v1/messages`. `:cloud` + local models. |
-| `git-proxy` | `ghcr.io/psenna/git-proxy:v0.0.11` | Policy gateway holding the GitHub PAT. `8080` (git) + `8090` (broker) on `127.0.0.1`. |
+| `git-proxy` | `ghcr.io/psenna/git-proxy:v0.0.12` | Policy gateway holding the GitHub PAT. `8080` (git) + `8090` (broker) on `127.0.0.1`. |
 | `postgres` | `postgres:18` | DependaProxy's trust-anchor storage. Reachable only by `dependaproxy`. |
 | `dependaproxy` | `ghcr.io/psenna/dependaproxy:v0.0.8` | Validates + hash-verifies every npm / PyPI / Go package; serves `/npm` `/pypi` `/goproxy` + an admin dashboard at `/`. |
 | `docker-operator` | built from `docker-operator/Dockerfile` | The orchestrator: REST API + web UI on `127.0.0.1:${LISTEN_PORT:-8000}`, drives Docker over a bind-mounted socket. |
@@ -123,8 +123,12 @@ Full topology, resource naming, and the security boundary:
    This installs Docker Engine + containerd (pinned + held) and sysbox-ce, and
    verifies `docker run --runtime=sysbox-runc --rm alpine echo ok`.
 
-2. **`ghcr.io/psenna/git-proxy:v0.0.11`** published (the git-proxy repo's
-   `release` workflow pushes it to GHCR on every GitHub release). v0.0.11 adds
+2. **`ghcr.io/psenna/git-proxy:v0.0.12`** published (the git-proxy repo's
+   `release` workflow pushes it to GHCR on every GitHub release). v0.0.12
+   re-syncs a reused mirror's upstream URL with the current credentials, so a
+   rotated token in `credentials.yaml` takes effect on restart without deleting
+   the mirror dir, and bumps Go to 1.26.11 and go-git / x/crypto past known
+   advisories. v0.0.11 adds
    `ci.status` / `ci.log` graceful degradation when the PAT can read Actions but
    not Checks, plus a warn-only startup permission preflight. v0.0.10 landed the
    security review (read-protection bypasses, ref-update object-id validation,

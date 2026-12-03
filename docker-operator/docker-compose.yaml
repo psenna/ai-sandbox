@@ -77,7 +77,7 @@ services:
   # invite the two to drift. See ../README.md's Quickstart for how to populate
   # credentials.yaml.
   git-proxy:
-    image: ghcr.io/psenna/git-proxy:v0.0.11
+    image: ghcr.io/psenna/git-proxy:v0.0.12
     container_name: docker-operator-gitproxy
     restart: unless-stopped
     user: "1000:1000"
