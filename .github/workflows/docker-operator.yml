@@ -32,7 +32,11 @@ env:
   # GO_VERSION (still 1.25.13 as of this change) -- the two modules are
   # bumped independently as each needs it, not as a pair; see operator.yml's
   # own comment for its half of this.
-  GO_VERSION: "1.26.9"
+  #
+  # Bumped 1.26.9 -> 1.26.11 for GO-2026-6859 (net/http, fixed in 1.26.11)
+  # and GO-2026-6809 (crypto/x509, fixed in 1.26.10); go.mod's directive
+  # bumped to match.
+  GO_VERSION: "1.26.11"
 
 defaults:
   run:
